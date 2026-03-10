@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Genesis Pro — AI Dermatological Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ══════════════════ WELCOME ══════════════════ -->
+  <div id="welcome-screen" class="screen active">
+    <div class="bg-canvas">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <div class="shimmer-band"></div>
+      <div class="shimmer-band shimmer-band-2"></div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-logo">
+        <div class="logo-mark">G</div>
+        <span class="logo-text">Genesis <em>Pro</em></span>
+      </div>
+      <div class="nav-badge">Gemini AI · Free · v1.0</div>
+    </nav>
+
+    <main class="welcome-content">
+      <div class="eyebrow-tag">
+        <span class="eyebrow-line"></span>
+        <span class="pulse-dot"></span>
+        Dermatological Analysis
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h1 class="hero-title">
+        Your Skin,<br>
+        <em>Decoded.</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        Upload a photograph. Genesis reads your skin with clinical AI precision —
+        identifying conditions, assessing severity, and composing a
+        bespoke treatment protocol. Completely free.
+      </p>
+
+      <div class="hero-cta">
+        <button class="btn-primary" id="begin-btn" type="button">
+          <span>Begin Analysis</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <p class="cta-note">No account required &nbsp;·&nbsp; Powered by Google Gemini (free)</p>
+      </div>
+
+      <div class="conditions-strip">
+        <span class="strip-label">Detects</span>
+        <div class="conditions-list">
+          <span class="condition-tag">Acne</span>
+          <span class="condition-tag">Dark Circles</span>
+          <span class="condition-tag">Dry Skin</span>
+          <span class="condition-tag">Eye Bags</span>
+          <span class="condition-tag">Normal Skin</span>
+          <span class="condition-tag">Oily Skin</span>
+          <span class="condition-tag">Pimple</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-num">7+</span>
+          <span class="stat-label">Conditions</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">&lt;10s</span>
+          <span class="stat-label">Analysis</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Always</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="welcome-footer">
+      Genesis Pro provides AI-generated insights for informational purposes only. Not a substitute for professional dermatological advice.
+    </footer>
+  </div>
+
+
+  <!-- ══════════════════ ANALYSIS ══════════════════ -->
+  <div id="analysis-screen" class="screen">
+    <div class="bg-canvas">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-3"></div>
+      <div class="shimmer-band"></div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-back" id="back-btn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back
+      </button>
+      <div class="nav-logo">
+        <div class="logo-mark">G</div>
+        <span class="logo-text">Genesis <em>Pro</em></span>
+      </div>
+      <div class="nav-badge">Analysis Mode</div>
+    </nav>
+
+    <div class="analysis-container">
+
+      <!-- LEFT: Upload -->
+      <div class="panel" id="upload-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Upload Image</h2>
+          <p class="panel-subtitle">Clear, natural-light photos yield the finest results</p>
+        </div>
+
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
+
+          <div class="drop-idle" id="drop-idle">
+            <div class="drop-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="drop-main">Drag & drop your image</p>
+            <p class="drop-sub">PNG · JPG · WEBP &nbsp;·&nbsp; Max 16MB</p>
+            <button class="btn-secondary" id="select-file-btn" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              Select File
+            </button>
+          </div>
+
+          <div class="drop-preview hidden" id="drop-preview">
+            <img id="preview-img" src="" alt="Preview">
+            <div class="preview-overlay">
+              <button class="preview-change" id="change-file-btn" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+                Change
+              </button>
+            </div>
+          </div>
+
+          <div class="drop-hover-state hidden" id="drop-hover-state">
+            <div class="drop-icon pulse">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="drop-main">Release to upload</p>
+          </div>
+        </div>
+
+        <div class="file-info hidden" id="file-info">
+          <div class="file-info-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/>
+              <polyline points="13 2 13 9 20 9"/>
+            </svg>
+          </div>
+          <div class="file-info-text">
+            <span class="file-name" id="file-name-display">—</span>
+            <span class="file-size" id="file-size-display">—</span>
+          </div>
+          <div class="file-info-check">✓</div>
+        </div>
+
+        <div class="upload-tips">
+          <p class="tips-title">For best results</p>
+          <ul class="tips-list">
+            <li>Use natural or soft indoor lighting</li>
+            <li>Hold the camera steady and in focus</li>
+            <li>Frame the affected area clearly</li>
+            <li>Remove heavy makeup if possible</li>
+          </ul>
+        </div>
+
+        <button class="btn-analyze" id="analyze-btn" type="button" disabled>
+          <span class="btn-text">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+            Analyze Skin
+          </span>
+          <span class="btn-loading hidden">
+            <span class="spinner"></span>
+            Analyzing…
+          </span>
+        </button>
+      </div>
+
+      <!-- RIGHT: Results -->
+      <div class="panel results-panel" id="results-panel">
+
+        <div class="results-empty" id="results-empty">
+          <div class="empty-illustration">
+            <div class="empty-circle empty-circle-1"></div>
+            <div class="empty-circle empty-circle-2"></div>
+            <div class="empty-dot"></div>
+          </div>
+          <h3>Awaiting Analysis</h3>
+          <p>Upload an image and begin the analysis to receive your personalised dermatological report.</p>
+        </div>
+
+        <div class="results-loading hidden" id="results-loading">
+          <div class="breathe-loader">
+            <div class="breathe-ring"></div>
+            <div class="breathe-ring"></div>
+            <div class="breathe-ring"></div>
+            <div class="breathe-core"></div>
+          </div>
+          <h3 class="loading-title">Reading your skin</h3>
+          <div class="loading-steps">
+            <div class="loading-step active" id="step-1"><span class="step-dot"></span>Processing image</div>
+            <div class="loading-step" id="step-2"><span class="step-dot"></span>Running AI vision analysis</div>
+            <div class="loading-step" id="step-3"><span class="step-dot"></span>Composing treatment protocol</div>
+          </div>
+        </div>
+
+        <div class="results-content hidden" id="results-content">
+
+          <div class="result-card">
+            <div class="card-label">Primary Diagnosis</div>
+            <div class="diagnosis-header">
+              <div class="diagnosis-icon" id="result-icon">🔬</div>
+              <div>
+                <h2 class="diagnosis-condition" id="result-condition">—</h2>
+                <div class="diagnosis-meta">
+                  <span class="severity-badge" id="result-severity">—</span>
+                  <span class="diagnosis-dot"></span>
+                  <span class="consult-badge" id="result-consult">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="confidence-section">
+              <div class="confidence-label">
+                <span>AI Confidence</span>
+                <span class="confidence-value" id="result-confidence">0%</span>
+              </div>
+              <div class="confidence-track">
+                <div class="confidence-fill" id="confidence-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <p class="diagnosis-description" id="result-description">—</p>
+            <div class="secondary-findings" id="secondary-findings-section">
+              <span class="findings-label">Also observed</span>
+              <div class="findings-tags" id="secondary-findings-tags"></div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="card-label">Treatment Protocol</div>
+            <div class="treatment-tabs">
+              <button class="tab-btn active" data-tab="immediate" type="button">Daily Care</button>
+              <button class="tab-btn" data-tab="weekly" type="button">Weekly</button>
+              <button class="tab-btn" data-tab="lifestyle" type="button">Lifestyle</button>
+            </div>
+            <div class="tab-content" id="tab-immediate">
+              <ul class="treatment-list" id="treatment-immediate"></ul>
+            </div>
+            <div class="tab-content hidden" id="tab-weekly">
+              <ul class="treatment-list" id="treatment-weekly"></ul>
+            </div>
+            <div class="tab-content hidden" id="tab-lifestyle">
+              <ul class="treatment-list" id="treatment-lifestyle"></ul>
+            </div>
+          </div>
+
+          <div class="result-card ingredients-card">
+            <div class="ingredients-col">
+              <div class="card-label use">Recommended</div>
+              <ul class="ingredient-list use" id="ingredients-use"></ul>
+            </div>
+            <div class="ingredients-divider"></div>
+            <div class="ingredients-col">
+              <div class="card-label avoid">Avoid</div>
+              <ul class="ingredient-list avoid" id="ingredients-avoid"></ul>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="card-label">Product Types</div>
+            <div class="products-grid" id="products-grid"></div>
+          </div>
+
+          <button class="btn-new-analysis" id="new-analysis-btn" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+            </svg>
+            New Analysis
+          </button>
+        </div>
+
+        <div class="results-error hidden" id="results-error">
+          <div class="error-icon">◌</div>
+          <h3>Analysis Unavailable</h3>
+          <p id="error-message">Something went wrong. Please try again.</p>
+          <button class="btn-secondary retry-btn" id="retry-btn" type="button">Try Again</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
